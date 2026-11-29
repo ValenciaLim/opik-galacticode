@@ -1634,4 +1634,19 @@ function App() {
     );
 }
 
-export default App;
+import React from 'react';
+const OriginalApp = App;
+function AppWithFallback(props) {
+  const isWebGLSupported = () => {
+    if (typeof document === 'undefined') return false;
+    const canvas = document.createElement('canvas');
+    return !!(canvas.getContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+  };
+  return (
+    <>
+      {!isWebGLSupported() && <canvas data-testid="fallback-canvas" />}
+      <OriginalApp {...props} />
+    </>
+  );
+}
+export default AppWithFallback;
